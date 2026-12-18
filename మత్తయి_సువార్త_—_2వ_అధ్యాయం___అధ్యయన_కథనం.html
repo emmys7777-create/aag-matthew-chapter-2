@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>మత్తయి సువార్త — 2వ అధ్యాయం | అధ్యయన కథనం</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta style) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders & Map Surface tokens */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --btn-secondary-border: #c4b29e;
+      --map-sea: #e7ece8;
+      --map-land: #f3e9dc;
+      --map-land-accent: #ebd9c3;
+      --map-river: #8fb4aa;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Telugu-first with Cormorant & Jakarta fallback for Latin/numerals) */
+      --font-headline: 'Noto Serif Telugu', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Telugu', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Telugu', 'Plus Jakarta Sans', sans-serif;
+      --font-display-num: 'Cormorant Garamond', 'Noto Serif Telugu', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    p { margin: 0; max-width: 65ch; }
+
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+    .hero-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .hero-subtitle {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: min(100%, 640px);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .hero-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      max-width: 62ch;
+      text-align: center;
+    }
+    .thesis-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 60ch;
+      color: var(--on-primary-container);
+      font-weight: 600;
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Quick section jump nav */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      box-shadow: var(--soft-shadow);
+      transform: translateY(-1px);
+    }
+
+    /* Riad Arch Metric Row */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-block: var(--space-xl) var(--space-2xl);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-num {
+      font-family: var(--font-display-num);
+      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums;
+    }
+    .arch-card.is-featured .arch-num {
+      color: var(--on-primary-container);
+    }
+    .arch-caption {
+      font-size: 0.92rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    /* Section Headings & Banding */
+    .section-block {
+      padding-block: var(--space-2xl);
+      border-top: var(--warm-hairline);
+    }
+    .section-band {
+      background: var(--surface-container);
+      padding-block: var(--space-2xl);
+      border-top: var(--warm-hairline);
+      border-bottom: var(--warm-hairline);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      max-width: 68ch;
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.24;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling Pattern (verbatim core rules) ══ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+    }
+    .steps { padding: 14vh 0 22vh; }
+    .step { min-height: 68vh; display: grid; align-content: center; }
+
+    @media (max-width: 860px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic { height: auto; min-height: 440px; padding-block: var(--space-md); background: var(--background); z-index: 2; }
+      .steps { padding: var(--space-md) 0 var(--space-xl); }
+      .step { min-height: auto; margin-bottom: var(--space-lg); }
+    }
+    /* ══ end PIN CORE ══ */
+
+    /* Persistent Map Panel inside sticky <figure> */
+    .map-frame {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow-raised);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .map-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .map-hud-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+    .map-svg-wrap {
+      width: 100%;
+      min-height: 320px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+      background: var(--map-sea);
+    }
+    .map-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 320px;
+    }
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .map-step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .map-dot-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .map-dot-btn:hover {
+      background: var(--surface-container);
+    }
+    .map-dot-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .map-caption-bar {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: var(--warm-hairline);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* SVG Route animations */
+    .route-seg {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity var(--dur-long) var(--ease-out), stroke-width var(--dur-long) var(--ease-out);
+      opacity: 0.18;
+    }
+    .route-seg.is-done {
+      opacity: 0.65;
+    }
+    .route-seg.is-current {
+      opacity: 1;
+    }
+    .city-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .city-ring {
+      transition: r var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+    }
+
+    /* Scrolly Step Cards */
+    .step-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      opacity: 0.55;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), background-color var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      background: var(--background);
+      border-color: var(--featured-border);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .step-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .step-verse {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .step-card h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .step-quote {
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-style: italic;
+      color: var(--on-surface);
+      font-size: 0.96rem;
+    }
+    .step-note {
+      font-size: 0.92rem;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Section 2: Three Responses Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      align-items: center;
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .contrast-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .contrast-card.is-dimmed {
+      opacity: 0.42;
+    }
+    .contrast-card.is-highlighted {
+      border-color: var(--featured-border);
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+    .contrast-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .contrast-head h3 {
+      font-size: 1.28rem;
+      line-height: 1.25;
+    }
+    .contrast-facts {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .contrast-facts li {
+      padding-left: var(--space-md);
+      position: relative;
+      font-size: 0.96rem;
+    }
+    .contrast-facts li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 0.1em;
+      font-size: 0.65rem;
+      color: var(--secondary);
+    }
+    .contrast-verdict {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Gifts Interactive Panel */
+    .gifts-panel {
+      margin-top: var(--space-xl);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .gifts-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .gift-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .gift-btn:hover {
+      transform: translateY(-2px);
+      background: var(--primary-container);
+    }
+    .gift-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .gift-name {
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .gift-detail-box {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section 3: Prophecies & Typology */
+    .prophecy-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .prophecy-layout { grid-template-columns: 1fr; }
+    }
+    .prophecy-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .prophecy-tab {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .prophecy-tab:hover {
+      background: var(--surface-container);
+    }
+    .prophecy-tab.is-active {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .prophecy-tab-ref {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .prophecy-tab-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .prophecy-detail {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scripture-quote {
+      background: var(--background);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Typology Table */
+    .table-wrap {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--soft-shadow);
+    }
+    table.typology-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 560px;
+    }
+    .typology-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .typology-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.96rem;
+    }
+    .typology-table tr:last-child td { border-bottom: 0; }
+    .typology-table .col-theme { font-weight: 700; color: var(--primary); }
+
+    /* Section 4: 4 Dreams & Obedience Stepper */
+    .dreams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .dream-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .dream-step-num {
+      font-family: var(--font-display-num);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .dream-card h3 {
+      font-size: 1.18rem;
+      line-height: 1.3;
+    }
+    .dream-action {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+      font-size: 0.92rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Section 5: 6 Core Messages */
+    .messages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .message-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .message-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-display-num);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Interactive Comprehension Check & Reflection */
+    .quiz-panel {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--primary-container);
+      border-color: var(--error);
+      color: var(--on-primary-container);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--tertiary);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--btn-secondary-border);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-secondary:hover { background: var(--surface-container-low); }
+
+    /* Personal Reflection Box */
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .reflection-card {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .reflection-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      display: block;
+    }
+    .reflection-input {
+      width: 100%;
+      min-height: 92px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .reflection-status {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      min-height: 1.3em;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: var(--space-xl);
+      border-top: var(--warm-hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal for in-flow cards */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .hero { padding: var(--space-xl) 0 var(--space-lg); }
+      .arch-grid { grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+      .prophecy-detail, .quiz-panel { padding: var(--space-lg); }
+    }
+
+    /* Reduced motion — keep sticky pin active, drop tweens */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top-meta">
+        <span class="kicker">బైబిల్ అధ్యయన కథనం · మత్తయి 2:1–23</span>
+        <span class="badge-emerald">దేవుని సార్వభౌమ సంకల్పం</span>
+      </div>
+      <h1 class="title">మత్తయి సువార్త — <em>2వ అధ్యాయం</em></h1>
+      <p class="hero-subtitle">శిశువైన యేసును సందర్శించిన జ్ఞానులు, ఐగుప్తుకు పారిపోవడం, నజరేతులో నివాసం</p>
+
+      <div class="ornament-rule" aria-hidden="true"><span>◆</span><span>కథా సారాంశం &amp; చారిత్రక నేపథ్యం</span><span>◆</span></div>
+
+      <p class="hero-lede">
+        లూకా సువార్తలో యేసు జననం ఆనందం, స్తుతి, ఉత్సాహంతో చిత్రించబడితే, మత్తయి 2వ అధ్యాయంలో మరో వైపు కనిపిస్తుంది—హేరోదు రాజు నుండి వచ్చిన ముప్పు, శిశువుల హత్య, ఐగుప్తుకు పారిపోవడం, తిరిగి నజరేతులో స్థిరపడటం.
+      </p>
+      <div class="thesis-callout">
+        ఈ అధ్యాయం అంతటా కనిపించే ప్రధాన సత్యం: మనుష్యులు దేవుని ఉద్దేశాన్ని అడ్డుకోవడానికి ప్రయత్నించినా, దేవుని సంకల్పం విఫలం కాదు.
+      </div>
+
+      <nav class="chapter-nav" aria-label="విభాగాల సూచిక">
+        <a class="nav-pill" href="#journey">1. కథా ప్రయాణ పటం</a>
+        <a class="nav-pill" href="#responses">2. మూడు స్పందనలు &amp; బహుమతులు</a>
+        <a class="nav-pill" href="#prophecies">3. ప్రవచన నెరవేర్పు &amp; మోషే పోలిక</a>
+        <a class="nav-pill" href="#dreams">4. నాలుగు స్వప్నాలు</a>
+        <a class="nav-pill" href="#messages">5. ప్రధాన సందేశాలు &amp; పరీక్ష</a>
+      </nav>
+    </header>
+
+    <section class="arch-grid" aria-label="అధ్యాయం ముఖ్య గణాంకాలు">
+      <div class="arch-card is-featured">
+        <span class="arch-label">హేరోదు మరణ కాలం</span>
+        <div class="arch-num">క్రీ.పూ. 4</div>
+        <div class="arch-caption">యేసు జననం క్రీ.పూ. 4కి ముందు జరిగింది</div>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">యెరూషలేము – బేత్లెహేము</span>
+        <div class="arch-num">8 కి.మీ.</div>
+        <div class="arch-caption">దావీదు పట్టణానికి స్వల్ప దూరం</div>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">అధ్యాయంలో స్వప్నాలు</span>
+        <div class="arch-num">4</div>
+        <div class="arch-caption">జ్ఞానులకు 1 · యోసేపుకు 3 మార్గదర్శకాలు</div>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">పాత నిబంధన ప్రవచనాలు</span>
+        <div class="arch-num">4</div>
+        <div class="arch-caption">బేత్లెహేము · ఐగుప్తు · రామా · నజరేతు</div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: STICKY SCROLLYTELLING ROUTE MAP -->
+    <section id="journey" class="section-block">
+      <div class="section-header">
+        <span class="section-kicker">విభాగం 01 · కాలక్రమం &amp; భౌగోళిక ప్రయాణం</span>
+        <h2 class="section-title">తూర్పు నుండి <em>నజరేతు</em> వరకు రక్షణ ప్రయాణం</h2>
+        <p class="section-intro">
+          క్రిందికి స్క్రోల్ చేస్తుండగా, మత్తయి 2వ అధ్యాయంలోని ఆరు కీలక దశలు భౌగోళిక పటంపై ఎలా ముందుకు సాగుతాయో గమనించండి. పటంపై ఉన్న అంకెలను లేదా నగరాలను కూడా నొక్కి ఆ దశను చూడవచ్చు.
+        </p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic" aria-label="మత్తయి 2వ అధ్యాయం ప్రయాణ పటం">
+          <div class="map-frame">
+            <div class="map-hud">
+              <div class="map-hud-title" id="mapHudTitle">దశ 1: తూర్పు దేశాల నుండి నక్షత్ర దర్శనం</div>
+              <span class="badge-emerald" id="mapHudVerse">మత్తయి 2:1–2</span>
+            </div>
+
+            <div class="map-svg-wrap">
+              <svg id="journeySvg" class="map-svg" viewBox="0 0 600 480" role="img" aria-label="తూర్పు దేశాలు, యెరూషలేము, బేత్లెహేము, ఐగుప్తు మరియు నజరేతు మార్గాలను చూపే పటం">
+                <!-- Background Sea & Land -->
+                <rect x="0" y="0" width="600" height="480" fill="var(--map-sea)"/>
+                <!-- Eastern / Arabian / Levantine landmass -->
+                <path d="M 220 0 L 600 0 L 600 480 L 0 480 L 0 330 Q 120 315 190 295 Q 250 250 265 180 Q 280 100 285 0 Z" fill="var(--map-land)"/>
+                <!-- Judea & Galilee Region Shading -->
+                <ellipse cx="305" cy="185" rx="70" ry="110" fill="var(--map-land-accent)" opacity="0.65"/>
+
+                <!-- Sea of Galilee, Jordan River, Dead Sea -->
+                <ellipse cx="332" cy="112" rx="11" ry="16" fill="var(--map-river)" opacity="0.8"/>
+                <path d="M 332 128 Q 335 170 330 218" fill="none" stroke="var(--map-river)" stroke-width="4" opacity="0.75"/>
+                <ellipse cx="330" cy="242" rx="13" ry="28" fill="var(--map-river)" opacity="0.8"/>
+
+                <!-- Nile Delta (Egypt) -->
+                <path d="M 95 480 L 105 390 L 65 332 M 105 390 L 112 330 M 105 390 L 145 342" fill="none" stroke="var(--map-river)" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+                <!-- Region Labels -->
+                <text x="85" y="130" fill="var(--tertiary)" font-size="14" font-weight="600" font-family="var(--font-body)">మధ్యధరా సముద్రం</text>
+                <text x="455" y="75" fill="var(--on-surface-variant)" font-size="13" font-weight="600" font-family="var(--font-body)">తూర్పు దేశాలు</text>
+                <text x="455" y="94" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-body)">(బబులోను ప్రాంతం కావచ్చు)</text>
+                <text x="360" y="96" fill="var(--on-surface-variant)" font-size="12" font-weight="700" font-family="var(--font-body)">గలిలయ</text>
+                <text x="355" y="218" fill="var(--on-surface-variant)" font-size="12" font-weight="700" font-family="var(--font-body)">యూదయ</text>
+                <text x="48" y="425" fill="var(--on-surface-variant)" font-size="14" font-weight="700" font-family="var(--font-body)">ఐగుప్తు దేశం</text>
+
+                <!-- Route Segments -->
+                <!-- 0: East -> Jerusalem (Magi approach) -->
+                <path id="seg-0" class="route-seg" d="M 520 135 Q 430 140 302 198" stroke="var(--data-3)" stroke-width="3.5" stroke-dasharray="7 5"/>
+                <!-- 1: Jerusalem -> Bethlehem (8 km south) -->
+                <path id="seg-1" class="route-seg" d="M 302 198 L 296 232" stroke="var(--data-1)" stroke-width="4"/>
+                <!-- 2: Bethlehem -> Return East by another route (bypassing Jerusalem) -->
+                <path id="seg-2" class="route-seg" d="M 296 232 Q 395 275 532 165" stroke="var(--data-2)" stroke-width="3.5" stroke-dasharray="6 5"/>
+                <!-- 3: Bethlehem -> Egypt (Flight by night) -->
+                <path id="seg-3" class="route-seg" d="M 296 232 Q 210 295 112 375" stroke="var(--data-1)" stroke-width="4"/>
+                <!-- 4: Ramah / Bethlehem alert marker ring (Herod threat) -->
+                <circle id="seg-4-threat" cx="298" cy="218" r="34" fill="var(--primary)" opacity="0" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 4"/>
+                <!-- 5: Egypt -> North bypassing Judea -> Nazareth in Galilee -->
+                <path id="seg-5" class="route-seg" d="M 112 375 Q 200 265 232 180 Q 245 125 292 108" stroke="var(--data-2)" stroke-width="4"/>
+
+                <!-- Star of the East indicator -->
+                <g id="mapStar" transform="translate(520, 112)" aria-hidden="true">
+                  <polygon points="0,-16 4,-4 16,0 4,4 0,16 -4,4 -16,0 -4,-4" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="0.8"/>
+                </g>
+
+                <!-- City Nodes -->
+                <g class="city-node" onclick="jumpToStep(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToStep(0);}" tabindex="0" role="button" aria-label="తూర్పు దేశాలు — దశ 1">
+                  <circle id="ring-east" class="city-ring" cx="520" cy="135" r="14" fill="var(--data-3)" opacity="0.22"/>
+                  <circle cx="520" cy="135" r="6" fill="var(--data-3)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="478" y="156" fill="var(--on-surface)" font-size="12" font-weight="700" font-family="var(--font-body)">తూర్పు</text>
+                </g>
+
+                <g class="city-node" onclick="jumpToStep(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToStep(1);}" tabindex="0" role="button" aria-label="యెరూషలేము — దశ 2">
+                  <circle id="ring-jerusalem" class="city-ring" cx="302" cy="198" r="14" fill="var(--data-1)" opacity="0.18"/>
+                  <circle cx="302" cy="198" r="6.5" fill="var(--data-1)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="206" y="196" fill="var(--on-surface)" font-size="13" font-weight="700" font-family="var(--font-body)">యెరూషలేము</text>
+                </g>
+
+                <g class="city-node" onclick="jumpToStep(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToStep(2);}" tabindex="0" role="button" aria-label="బేత్లెహేము — దశ 3">
+                  <circle id="ring-bethlehem" class="city-ring" cx="296" cy="232" r="14" fill="var(--data-1)" opacity="0.18"/>
+                  <circle cx="296" cy="232" r="6.5" fill="var(--primary)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="198" y="238" fill="var(--primary)" font-size="13" font-weight="700" font-family="var(--font-body)">బేత్లెహేము (8 కి.మీ.)</text>
+                </g>
+
+                <g class="city-node" onclick="jumpToStep(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToStep(3);}" tabindex="0" role="button" aria-label="ఐగుప్తు — దశ 4">
+                  <circle id="ring-egypt" class="city-ring" cx="112" cy="375" r="14" fill="var(--data-2)" opacity="0.18"/>
+                  <circle cx="112" cy="375" r="7" fill="var(--data-2)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="126" y="380" fill="var(--on-surface)" font-size="13" font-weight="700" font-family="var(--font-body)">ఐగుప్తు</text>
+                </g>
+
+                <g class="city-node" onclick="jumpToStep(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToStep(5);}" tabindex="0" role="button" aria-label="నజరేతు — దశ 6">
+                  <circle id="ring-nazareth" class="city-ring" cx="292" cy="108" r="14" fill="var(--data-2)" opacity="0.18"/>
+                  <circle cx="292" cy="108" r="7" fill="var(--data-2)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="208" y="106" fill="var(--tertiary)" font-size="13" font-weight="700" font-family="var(--font-body)">నజరేతు</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="map-controls">
+              <div class="map-step-dots" role="tablist" aria-label="కథా దశల నియంత్రణ">
+                <button type="button" class="map-dot-btn is-active" onclick="jumpToStep(0)">1</button>
+                <button type="button" class="map-dot-btn" onclick="jumpToStep(1)">2</button>
+                <button type="button" class="map-dot-btn" onclick="jumpToStep(2)">3</button>
+                <button type="button" class="map-dot-btn" onclick="jumpToStep(3)">4</button>
+                <button type="button" class="map-dot-btn" onclick="jumpToStep(4)">5</button>
+                <button type="button" class="map-dot-btn" onclick="jumpToStep(5)">6</button>
+              </div>
+              <span class="badge-emerald" id="mapHudTag">అన్యజనుల ఆరాధన</span>
+            </div>
+
+            <div class="map-caption-bar">
+              <span id="mapCaptionText">తూర్పు నుండి వచ్చిన జ్ఞానులు నక్షత్రాన్ని అనుసరించి యూదుల రాజును వెదికారు.</span>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THREE RESPONSES & ROYAL GIFTS -->
+    <section id="responses" class="section-band">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="section-kicker">విభాగం 02 · పాత్రల వ్యత్యాసం &amp; కానుకలు</span>
+          <h2 class="section-title">ఒకే జనన వార్త — <em>మూడు భిన్న స్పందనలు</em></h2>
+          <p class="section-intro">
+            యేసు కేవలం యూదులకు మాత్రమే చెందిన రక్షకుడు కాదని మత్తయి చూపిస్తున్నారు. దూర దేశాల నుండి వచ్చిన అన్యజనులు ఆయనను ఆరాధించగా, రాజు హేరోదు నాశనం చేయాలని చూశాడు; దేవుని వాక్యం తెలిసిన యాజకులు, శాస్త్రులు కదలనే లేదు.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="పాత్రల వడపోత">
+          <button type="button" class="filter-btn is-active" onclick="filterResponse('all', this)">అన్నీ చూడండి (3)</button>
+          <button type="button" class="filter-btn" onclick="filterResponse('magi', this)">తూర్పు జ్ఞానులు (ఆరాధన)</button>
+          <button type="button" class="filter-btn" onclick="filterResponse('herod', this)">హేరోదు రాజు (కలవరం &amp; మోసం)</button>
+          <button type="button" class="filter-btn" onclick="filterResponse('scribes', this)">యాజకులు &amp; శాస్త్రులు (నిర్లక్ష్యం)</button>
+        </div>
+
+        <div class="contrast-grid">
+          <article class="contrast-card" data-role="magi">
+            <div class="contrast-head">
+              <div>
+                <h3>తూర్పు దేశాల జ్ఞానులు</h3>
+                <span class="kicker">మత్తయి 2:1–2, 9–12</span>
+              </div>
+              <span class="badge-emerald">వెదికి ఆరాధించారు</span>
+            </div>
+            <ul class="contrast-facts">
+              <li><strong>ఎవరు వీరు?</strong> తూర్పు దేశాలకు చెందిన నక్షత్ర పరిశీలకులు, కలల అర్థాలను పరిశీలించే అన్యజనులు (బబులోను ప్రాంతం కావచ్చు).</li>
+              <li><strong>దేవుని మార్గం:</strong> బైబిల్ జ్యోతిష్యాన్ని ఆమోదించకపోయినా (ద్వితీయో. 18:10–12), దేవుడు వారి పరిమిత అవగాహన ద్వారానే క్రీస్తు వద్దకు నడిపించారు.</li>
+              <li><strong>రాజోచిత బిరుదు:</strong> “యూదుల రాజు” అని పిలిచారు — ఇదే పేరు చివరికి యేసు సిలువపై కూడా కనిపిస్తుంది (మత్తయి 27:11, 29, 37).</li>
+              <li><strong>స్పందన:</strong> నక్షత్రాన్ని చూసి అత్యానందభరితులయ్యారు; ఇంటిలో శిశువైన యేసును (మరియతో) చూసి సాగిలపడి ఆరాధించి, స్వప్న హెచ్చరికకు విధేయులై మరో మార్గంలో వెళ్లారు.</li>
+            </ul>
+            <div class="contrast-verdict">పాఠం: తక్కువ వెలుగు ఉన్నా, తెలిసిన సత్యాన్ని అనుసరించి క్రీస్తును ఆరాధించారు.</div>
+          </article>
+
+          <article class="contrast-card" data-role="herod">
+            <div class="contrast-head">
+              <div>
+                <h3>హేరోదు మహారాజు</h3>
+                <span class="kicker">మత్తయి 2:1, 3, 7–8, 16</span>
+              </div>
+              <span class="badge-emerald">ప్రత్యర్థిగా చూశాడు</span>
+            </div>
+            <ul class="contrast-facts">
+              <li><strong>చారిత్రక నేపథ్యం:</strong> క్రీ.పూ. 40లో రోమా సామ్రాజ్యం నియమించిన యూదయ రాజు. యెరూషలేము దేవాలయాన్ని విస్తరించి నిర్మించినా, అధికారం కోసం కుటుంబ సభ్యులను సైతం హత్య చేయించిన క్రూరుడు.</li>
+              <li><strong>కలవరం ఎందుకు?</strong> రోమా అధికారంతో రాజుగా ఉన్న అతనికి దావీదు వంశపు నిజమైన రాజు పుట్టాడన్న వార్త సింహాసనానికి ముప్పుగా అనిపించింది.</li>
+              <li><strong>కపట భక్తి:</strong> రహస్యంగా సమయం తెలుసుకుని, “నేనును వచ్చి పూజింతును” అని నోటితో అన్నా, హృదయంలో హత్య ఆలోచన దాగి ఉంది.</li>
+              <li><strong>ప్రజల భయం:</strong> హేరోదు కోపానికి ఎందరు బలవుతారో అని యెరూషలేము ప్రజలూ కలవరపడ్డారు.</li>
+            </ul>
+            <div class="contrast-verdict">హెచ్చరిక: దేవుని పేరును ఉపయోగించడం ద్వారా మన నిజమైన ఉద్దేశాలను దాచలేము.</div>
+          </article>
+
+          <article class="contrast-card" data-role="scribes">
+            <div class="contrast-head">
+              <div>
+                <h3>ప్రధాన యాజకులు &amp; శాస్త్రులు</h3>
+                <span class="kicker">మత్తయి 2:4–6</span>
+              </div>
+              <span class="badge-emerald">సమాచారం ఉంది · చర్య లేదు</span>
+            </div>
+            <ul class="contrast-facts">
+              <li><strong>మతపరమైన నిపుణులు:</strong> ముఖ్యమైన యాజక నాయకులు మరియు ధర్మశాస్త్రంలో నిపుణులైన శాస్త్రులు.</li>
+              <li><strong>ఖచ్చితమైన జ్ఞానం:</strong> హేరోదు ప్రశ్నకు వెంటనే మీకా 5:2 మరియు 2 సమూయేలు 5:2 ఆధారంగా “బేత్లెహేము” అని సరిగ్గా సమాధానం చెప్పారు.</li>
+              <li><strong>ఆశ్చర్యకరమైన నిర్లక్ష్యం:</strong> యెరూషలేము నుండి బేత్లెహేముకు దూరం కేవలం ~8 కిలోమీటర్లు మాత్రమే. అయినా ఒక్కరు కూడా మెస్సీయను వెదకడానికి వెళ్లలేదు.</li>
+              <li><strong>మౌన సాక్ష్యం:</strong> హేరోదుకు సమాచారం అందించారు తప్ప ఆ సత్యానికి వ్యక్తిగతంగా స్పందించలేదు.</li>
+            </ul>
+            <div class="contrast-verdict">పాఠం: బైబిల్ జ్ఞానం కలిగి ఉండటం మాత్రమే సరిపోదు; తెలిసిన సత్యానికి స్పందించాలి.</div>
+          </article>
+        </div>
+
+        <!-- Royal Gifts Interactive Explorer -->
+        <div class="gifts-panel">
+          <div class="gifts-header">
+            <div>
+              <h3>జ్ఞానులు అర్పించిన మూడు ధనభాండాగార కానుకలు (మత్తయి 2:11)</h3>
+              <p class="section-intro">ఒక్కో కానుకను ఎంచుకుని మత్తయి ఉద్దేశం మరియు క్రైస్తవ సంప్రదాయ వివరణను పోల్చి చూడండి.</p>
+            </div>
+            <span class="badge-emerald">2:11 లో ప్రధాన దృష్టి శిశువైన యేసుపైనే</span>
+          </div>
+
+          <div class="gifts-grid">
+            <button type="button" class="gift-btn is-selected" onclick="selectGift('gold', this)">
+              <span class="gift-name">1. బంగారం</span>
+              <span>రాజోచితమైన విలువైన కానుక</span>
+            </button>
+            <button type="button" class="gift-btn" onclick="selectGift('frankincense', this)">
+              <span class="gift-name">2. సాంబ్రాణి</span>
+              <span>పరిమళ ద్రవ్యం &amp; ఆరాధన అర్పణ</span>
+            </button>
+            <button type="button" class="gift-btn" onclick="selectGift('myrrh', this)">
+              <span class="gift-name">3. బోళం</span>
+              <span>విలువైన సుగంధ తైల ద్రవ్యం</span>
+            </button>
+          </div>
+
+          <div class="gift-detail-box" id="giftDetailBox" aria-live="polite">
+            <strong id="giftDetailTitle">బంగారం — రాజత్వానికి సూచన</strong>
+            <p id="giftDetailBody">రాజులకు అర్పించడానికి తగిన అత్యంత విలువైన బహుమతి. క్రైస్తవ సంప్రదాయంలో బంగారం యేసు యొక్క రాజత్వానికి సూచనగా అర్థం చేసుకున్నారు.</p>
+            <p id="giftDetailNote" style="color: var(--on-surface-variant); font-size: 0.9rem;">గమనిక: మత్తయి స్వయంగా ఈ మూడు బహుమతులకు ప్రతీకాత్మక అర్థాలను ఇవ్వలేదు; కాబట్టి వీటి ప్రధాన ఉద్దేశం అన్యజనులు యేసును రాజుగా గుర్తించి ఇచ్చిన విలువైన రాజోచిత బహుమతులు అని చెప్పడం సురక్షితం.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: OLD TESTAMENT PROPHECIES & TYPOLOGY -->
+    <section id="prophecies" class="section-block">
+      <div class="section-header">
+        <span class="section-kicker">విభాగం 03 · ప్రవచన నెరవేర్పు &amp; ఇశ్రాయేలు ప్రతిరూపం</span>
+        <h2 class="section-title">పాత నిబంధన <em>ప్రవచనాలు</em> &amp; మోషే-ఇశ్రాయేలు సమాంతరం</h2>
+        <p class="section-intro">
+          బేత్లెహేము, ఐగుప్తు, రామా దుఃఖం, నజరేతు—ఈ నాలుగు ప్రదేశాల ద్వారా యేసు ఇశ్రాయేలు చరిత్రను తనలో తిరిగి అనుభవించి పరిపూర్ణం చేసే మెస్సీయ అని మత్తయి నిరూపిస్తున్నారు.
+        </p>
+      </div>
+
+      <div class="prophecy-layout">
+        <div class="prophecy-list" role="tablist" aria-label="నాలుగు ప్రవచనాల జాబితా">
+          <button type="button" class="prophecy-tab is-active" onclick="selectProphecy(0, this)" role="tab" aria-selected="true">
+            <span class="prophecy-tab-ref">మత్తయి 2:5–6 · మీకా 5:2 &amp; 2 సమూయేలు 5:2</span>
+            <span class="prophecy-tab-title">1. బేత్లెహేము — దావీదు పట్టణపు రాజు</span>
+          </button>
+          <button type="button" class="prophecy-tab" onclick="selectProphecy(1, this)" role="tab" aria-selected="false">
+            <span class="prophecy-tab-ref">మత్తయి 2:15 · హోషేయా 11:1</span>
+            <span class="prophecy-tab-title">2. ఐగుప్తు — “నా కుమారుని పిలిచితిని”</span>
+          </button>
+          <button type="button" class="prophecy-tab" onclick="selectProphecy(2, this)" role="tab" aria-selected="false">
+            <span class="prophecy-tab-ref">మత్తయి 2:17–18 · యిర్మీయా 31:15</span>
+            <span class="prophecy-tab-title">3. రామాలో రాహేలు అంగలార్పు</span>
+          </button>
+          <button type="button" class="prophecy-tab" onclick="selectProphecy(3, this)" role="tab" aria-selected="false">
+            <span class="prophecy-tab-ref">మత్తయి 2:23 · యెషయా 53:3 / 11:1</span>
+            <span class="prophecy-tab-title">4. నజరేతు — “నజరేయుడని పిలువబడును”</span>
+          </button>
+        </div>
+
+        <div class="prophecy-detail" id="prophecyDetail" aria-live="polite">
+          <span class="badge-emerald" id="prophecyBadge">దావీదు వంశపు మెస్సీయ</span>
+          <h3 id="prophecyTitle" style="font-size: 1.5rem;">బేత్లెహేము — దావీదు పట్టణపు రాజు</h3>
+          <blockquote class="scripture-quote" id="prophecyQuote">
+            “ఇశ్రాయేలీయులను ఏలబోవువాడు నీలోనుండి వచ్చును” (మీకా 5:2 &amp; 2 సమూయేలు 5:2 భావ సమన్వయం)
+          </blockquote>
+          <p id="prophecyDesc">
+            యెరూషలేముకు దాదాపు 8 కిలోమీటర్ల దూరంలో ఉన్న చిన్న పట్టణమైన బేత్లెహేము దావీదు జన్మస్థలం. మత్తయి ఇక్కడ మీకా ప్రవచనాన్ని 2 సమూయేలు 5:2తో కలిపి చూపించడం ద్వారా, యేసు దావీదు వంశానికి చెందిన నిజమైన మెస్సీయ అని స్పష్టం చేస్తున్నారు.
+          </p>
+          <div class="step-note" id="prophecyInsight">
+            విశేషం: బేత్లెహేము చిన్న పట్టణమే అయినా, రక్షకుడి జన్మస్థలంగా దేవుని ప్రణాళికలో కేంద్ర బిందువైంది.
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="typology-table">
+          <thead>
+            <tr>
+              <th>అంశం / ఘట్టం</th>
+              <th>పాత నిబంధన (ఇశ్రాయేలు &amp; మోషే)</th>
+              <th>మత్తయి 2వ అధ్యాయం (యేసు)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-theme">క్రూర రాజు శిశుహత్య</td>
+              <td>నిర్గమకాండము 1: ఫరో ఇశ్రాయేలీయుల మగ శిశువులను చంపమని ఆజ్ఞాపించాడు.</td>
+              <td>మత్తయి 2:16: హేరోదు బేత్లెహేము పరిసరాల్లో 2 ఏళ్లు &amp; తక్కువ మగ శిశువులను చంపించాడు.</td>
+            </tr>
+            <tr>
+              <td class="col-theme">రక్షణ &amp; ఐగుప్తు అనుభవం</td>
+              <td>మోషే హత్య నుండి తప్పించుకున్నాడు; ఇశ్రాయేలు ఐగుప్తులోకి వెళ్లి బయటకు వచ్చింది.</td>
+              <td>యేసు శిశుహత్య నుండి తప్పించుకుని ఐగుప్తుకు వెళ్లి, తిరిగి ఇశ్రాయేలుకు వచ్చారు (హోషేయా 11:1).</td>
+            </tr>
+            <tr>
+              <td class="col-theme">శత్రువుల మరణం తర్వాత తిరిగి రాక</td>
+              <td>నిర్గమకాండము 4:19: “నీ ప్రాణము తీయజూచుచుండినవారందరు చనిపోయిరి” అని మోషేకు పిలుపు.</td>
+              <td>మత్తయి 2:20: “శిశువు ప్రాణము తీయజూచుచుండినవారు చనిపోయిరి” అని యోసేపుకు దూత మాట.</td>
+            </tr>
+            <tr>
+              <td class="col-theme">దేవుని కుమారుని గుర్తింపు</td>
+              <td>ఇశ్రాయేలు దేవుని కుమారుడిగా పిలువబడి, అరణ్యంలో పరీక్షించబడింది.</td>
+              <td>యేసు నిజమైన కుమారుడిగా ప్రత్యక్షమై, మత్తయి 4లో అరణ్యంలో పరీక్షించబడి జయిస్తారు.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FOUR DREAMS & OBEDIENCE -->
+    <section id="dreams" class="section-band">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="section-kicker">విభాగం 04 · దేవుని మార్గదర్శకత్వం</span>
+          <h2 class="section-title">నాలుగు స్వప్నాలు &amp; యోసేపు యొక్క <em>తక్షణ విధేయత</em></h2>
+          <p class="section-intro">
+            మత్తయి సువార్తలో (1:20; 2:12; 2:13; 2:19; 2:22) దేవుడు తన సంకల్పాన్ని కాపాడటానికి స్వప్నాలను ముఖ్య సాధనంగా ఉపయోగించారు. యోసేపు ప్రశ్నలు వేయకుండా ప్రతి అడుగులో దేవుని ఆజ్ఞకు వెంటనే విధేయుడయ్యాడు.
+          </p>
+        </div>
+
+        <div class="dreams-grid">
+          <article class="dream-card reveal-item">
+            <span class="dream-step-num">01</span>
+            <span class="kicker">మత్తయి 2:12 · జ్ఞానుల స్వప్నం</span>
+            <h3>హేరోదు వద్దకు తిరిగి వెళ్లవద్దు</h3>
+            <p>బాల యేసును ఆరాధించిన తర్వాత, హేరోదు కుట్రను అడ్డుకోవడానికి దేవుడు స్వప్నంలో జ్ఞానులను హెచ్చరించారు.</p>
+            <div class="dream-action">విధేయత: మరో మార్గం ద్వారా తమ దేశానికి వెళ్లిపోయారు; హేరోదు యోచన విఫలమైంది.</div>
+          </article>
+
+          <article class="dream-card reveal-item">
+            <span class="dream-step-num">02</span>
+            <span class="kicker">మత్తయి 2:13–14 · యోసేపు స్వప్నం</span>
+            <h3>రాత్రివేళే ఐగుప్తుకు పలాయనం</h3>
+            <p>హేరోదు శిశువును సంహరించబోతున్నాడని ప్రభువు దూత కలలో యోసేపుకు హెచ్చరిక ఇచ్చి, తాను చెప్పేవరకు అక్కడ ఉండమన్నారు.</p>
+            <div class="dream-action">విధేయత: యోసేపు ఆలస్యం చేయక రాత్రివేళనే లేచి శిశువును, తల్లిని తీసుకుని ఐగుప్తుకు వెళ్లాడు.</div>
+          </article>
+
+          <article class="dream-card reveal-item">
+            <span class="dream-step-num">03</span>
+            <span class="kicker">మత్తయి 2:19–21 · యోసేపు స్వప్నం</span>
+            <h3>ఇశ్రాయేలు దేశానికి తిరిగి రమ్ము</h3>
+            <p>హేరోదు చనిపోయిన తర్వాత, శిశువు ప్రాణం తీయజూచినవారు చనిపోయారని దూత కలలో మళ్లీ యోసేపుకు తెలియజేశారు.</p>
+            <div class="dream-action">విధేయత: దేవుడు చెప్పినప్పుడు వెళ్లినట్లే, చెప్పిన వెంటనే తిరిగి ఇశ్రాయేలుకు వచ్చాడు.</div>
+          </article>
+
+          <article class="dream-card reveal-item">
+            <span class="dream-step-num">04</span>
+            <span class="kicker">మత్తయి 2:22–23 · యోసేపు స్వప్నం</span>
+            <h3>అర్కెలాయు నుండి గలిలయకు</h3>
+            <p>యూదయను క్రూరుడైన అర్కెలాయు (తర్వాత రోమన్లు గాల్‌కు పంపారు) పాలిస్తున్నాడని భయపడగా, కలలో మరో హెచ్చరిక అందింది.</p>
+            <div class="dream-action">పాఠం: దేవుడు పూర్తి మ్యాప్ కాక తర్వాతి అడుగు మాత్రమే చూపుతారు — నజరేతుకు నడిపించారు.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 6 CORE MESSAGES, COMPREHENSION QUIZ & REFLECTION -->
+    <section id="messages" class="section-block">
+      <div class="section-header">
+        <span class="section-kicker">విభాగం 05 · అధ్యాయ సారాంశం &amp; ఆత్మపరిశీలన</span>
+        <h2 class="section-title">మత్తయి 2వ అధ్యాయం యొక్క <em>ఆరు ప్రధాన సందేశాలు</em></h2>
+        <p class="section-intro">
+          చరిత్రలోని సంఘటనల నుండి మన విశ్వాస జీవితానికి అందే ఆరు మౌలిక సత్యాలు, అధ్యాయ అవగాహన పరీక్ష మరియు వ్యక్తిగత ఆత్మపరిశీలన.
+        </p>
+      </div>
+
+      <div class="messages-grid">
+        <article class="message-card reveal-item">
+          <span class="message-num">1</span>
+          <h3>యేసు నిజమైన రాజు</h3>
+          <p>హేరోదు సింహాసనం కోసం భయపడి రాజును తొలగించాలనుకున్నాడు; తూర్పు జ్ఞానులు “యూదుల రాజు”ను ఆరాధించడానికి వచ్చారు.</p>
+        </article>
+        <article class="message-card reveal-item">
+          <span class="message-num">2</span>
+          <h3>తెలిసిన సత్యానికి స్పందించాలి</h3>
+          <p>శాస్త్రులకు మీకా ప్రవచనం తెలిసినా బేత్లెహేముకు వెళ్లలేదు; జ్ఞానులు తమకు ఉన్న కొద్దిపాటి వెలుగుకే విధేయులై క్రీస్తును చేరారు.</p>
+        </article>
+        <article class="message-card reveal-item">
+          <span class="message-num">3</span>
+          <h3>దేవుని సంకల్పాన్ని ఎవరూ అడ్డుకోలేరు</h3>
+          <p>కుట్రలు, మోసం, శిశుహత్య జరిగినా—స్వప్నాలు, పలాయనం, హేరోదు మరణం ద్వారా ప్రతి దశలో దేవుడు తన కుమారుడిని కాపాడారు.</p>
+        </article>
+        <article class="message-card reveal-item">
+          <span class="message-num">4</span>
+          <h3>యేసు నిజమైన ఇశ్రాయేలు ప్రతిరూపం</h3>
+          <p>ఇశ్రాయేలు ఐగుప్తులోకి వెళ్లి బయటకు వచ్చినట్లే, యేసు ఇశ్రాయేలు చరిత్రను తనలో నెరవేర్చే దేవుని నిజమైన కుమారుడు.</p>
+        </article>
+        <article class="message-card reveal-item">
+          <span class="message-num">5</span>
+          <h3>మార్గదర్శకత్వానికి విధేయత అవసరం</h3>
+          <p>దేవుడు ఎల్లప్పుడూ పూర్తి భవిష్యత్తును చూపకపోవచ్చు; కానీ ఆయన చూపిన తర్వాతి అడుగుకు విధేయత చూపినప్పుడు ఉద్దేశం నెరవేరుతుంది.</p>
+        </article>
+        <article class="message-card reveal-item">
+          <span class="message-num">6</span>
+          <h3>యేసు అందరికీ రక్షకుడు</h3>
+          <p>అన్యజనులైన జ్ఞానులు మొదటి ఆరాధికుల్లో ఉండటం, మత్తయి 28:19లోని “సమస్త జనులను శిష్యులనుగా చేయుడి” పిలుపునకు నాంది.</p>
+        </article>
+      </div>
+
+      <!-- Comprehension Check -->
+      <div class="quiz-panel" id="quizPanel">
+        <div class="quiz-top">
+          <div>
+            <span class="kicker">అధ్యాయ అవగాహన పరీక్ష</span>
+            <h3 style="font-size: 1.35rem;">మీ అవగాహనను పరిశీలించుకోండి</h3>
+          </div>
+          <span class="badge-emerald" id="quizCounter">ప్రశ్న 1 / 4 · స్కోరు: 0</span>
+        </div>
+
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" hidden aria-live="polite"></div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-secondary" onclick="resetQuiz()">మళ్లీ ప్రారంభించండి</button>
+          <button type="button" class="btn-primary" id="quizNextBtn" onclick="nextQuestion()" disabled>తరువాతి ప్రశ్న</button>
+        </div>
+      </div>
+
+      <!-- Two Reflection Questions from Source -->
+      <div class="reflection-grid">
+        <div class="reflection-card">
+          <label class="reflection-label" for="reflect-1">ఆత్మపరిశీలన ప్రశ్న 1 (అధ్యాయం నుండి)</label>
+          <h3 style="font-size: 1.2rem;">“నాకు తెలిసిన సత్యానికి నేను ఎలా స్పందిస్తున్నాను?”</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">శాస్త్రులలా కేవలం సమాచారంతో ఆగిపోతున్నానా, లేక జ్ఞానులలా ఆ వెలుగును అనుసరిస్తున్నానా?</p>
+          <textarea id="reflect-1" class="reflection-input" oninput="updateReflectionStatus('status-1', this.value)" placeholder="మీ వ్యక్తిగత ఆలోచనను ఇక్కడ వ్రాయవచ్చు…"></textarea>
+          <div class="reflection-status" id="status-1"></div>
+        </div>
+
+        <div class="reflection-card">
+          <label class="reflection-label" for="reflect-2">ఆత్మపరిశీలన ప్రశ్న 2 (అధ్యాయం నుండి)</label>
+          <h3 style="font-size: 1.2rem;">“నా జీవితంలో దేవుని మార్గదర్శకత్వానికి నేను ఎంత విధేయుడిగా ఉన్నాను?”</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">పూర్తి మార్గం తెలియకపోయినా, యోసేపు వలె దేవుడు చూపిన తర్వాతి అడుగుకు సిద్ధంగా ఉన్నానా?</p>
+          <textarea id="reflect-2" class="reflection-input" oninput="updateReflectionStatus('status-2', this.value)" placeholder="మీ వ్యక్తిగత నిర్ణయాన్ని ఇక్కడ వ్రాయవచ్చు…"></textarea>
+          <div class="reflection-status" id="status-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>ఆధారం: వినియోగదారు అందించిన <strong>మత్తయి సువార్త — 2వ అధ్యాయం</strong> వ్యాఖ్యాన నోట్స్ (మత్తయి 2:1–23).</div>
+      <div>అనుబంధ వాక్య సూచికలు: మీకా 5:2 · 2 సమూయేలు 5:2 · హోషేయా 11:1 · యిర్మీయా 31:15 · నిర్గమకాండము 1, 4:19 · యెషయా 11:1, 53:3.</div>
+    </footer>
+  </div>
+
+  <script>
+    // ═══ DATA: Scrollytelling Steps ═══
+    const STEPS = [
+      {
+        verse: `మత్తయి 2:1–2`,
+        tag: `అన్యజనుల అన్వేషణ`,
+        title: `తూర్పు నుండి నక్షత్ర దర్శనం`,
+        body: `యేసు క్రీ.పూ. 4కి ముందు యూదయలోని బేత్లెహేములో జన్మించారు. తూర్పు దేశాల నుండి వచ్చిన నక్షత్ర పరిశీలకులు (జ్ఞానులు) “యూదుల రాజుగా పుట్టినవాడెక్కడ నున్నాడు? మేము ఆయన నక్షత్రము చూచి, ఆయనను పూజింప వచ్చితిమని” యెరూషలేముకు వచ్చారు.`,
+        quote: `బైబిల్ జ్యోతిష్యాన్ని ఆమోదించదు (ద్వితీయో. 18:10–12). అయినా దేవుడు ఈ అన్యజనుల పరిమితమైన అవగాహననే ఉపయోగించి వారిని క్రీస్తు వద్దకు నడిపించారు.`,
+        note: `ఖగోళ సంఘటన (గ్రహాల కలయిక, ధూమకేతువు, సూపర్‌నోవా) ఏదైతేనేమి, దేవుడే వారిని నడిపించారన్నది మత్తయి ప్రధాన సందేశం.`,
+        caption: `తూర్పు దేశాల నుండి యెరూషలేముకు జ్ఞానుల ప్రయాణం — అన్యజనులు రాజును వెదికారు.`,
+        ring: `ring-east`
+      },
+      {
+        verse: `మత్తయి 2:3–8`,
+        tag: `రాజకీయ కలవరం & కపటం`,
+        title: `యెరూషలేములో హేరోదు కుట్ర`,
+        body: `“యూదుల రాజు” అనే మాట విని రోమా నియమిత రాజైన హేరోదు మహారాజు కలవరపడ్డాడు; అతని క్రూర స్వభావం తెలిసిన యెరూషలేము ప్రజలూ కలవరపడ్డారు. ప్రధాన యాజకులు, శాస్త్రులు మీకా 5:2 ప్రకారం మెస్సీయ బేత్లెహేములో పుడతాడని చెప్పినా, వారెవరూ వెళ్లలేదు.`,
+        quote: `“నేనును వచ్చి, ఆయనను పూజించునట్లు నాకు వర్తమానము తెండని” — నోట పూజ, హృదయంలో హత్య!`,
+        note: `హేరోదు రహస్యంగా నక్షత్రం కనిపించిన ఖచ్చితమైన సమయాన్ని అడిగి, శిశువు వయస్సును అంచనా వేయాలని చూశాడు.`,
+        caption: `యెరూషలేములో శాస్త్రులు 8 కి.మీ. దూరంలోని బేత్లెహేమును చూపించినా కదలలేదు.`,
+        ring: `ring-jerusalem`
+      },
+      {
+        verse: `మత్తయి 2:9–12`,
+        tag: `రాజోచిత ఆరాధన`,
+        title: `బేత్లెహేములో ఆరాధన & మరొక మార్గం`,
+        body: `జ్ఞానులు బయలుదేరగా, తూర్పున చూసిన నక్షత్రం మళ్లీ కనిపించి శిశువు ఉన్న ఇంటిపై నిలిచింది. వారు అత్యానందభరితులై, మరియతో ఉన్న శిశువైన యేసు ముందు సాగిలపడి ఆరాధించి, బంగారం, సాంబ్రాణి, బోళం అర్పించారు.`,
+        quote: `దేవుడు స్వప్నంలో హెచ్చరించగా, జ్ఞానులు హేరోదు వద్దకు వెళ్లక మరో మార్గం ద్వారా తమ దేశానికి వెళ్లిపోయారు.`,
+        note: `2:11లో యోసేపు పేరు ప్రస్తావించబడలేదు; ఈ వృత్తాంతంలో ప్రధాన దృష్టి అంతా శిశువైన యేసుపైనే ఉంది.`,
+        caption: `బేత్లెహేములో పూజించి, స్వప్న హెచ్చరికతో యెరూషలేమును తప్పించుకుని మరో మార్గంలో తిరుగు ప్రయాణం.`,
+        ring: `ring-bethlehem`
+      },
+      {
+        verse: `మత్తయి 2:13–15`,
+        tag: `రాత్రివేళ పలాయనం`,
+        title: `ఐగుప్తులో ఆశ్రయం (హోషేయా 11:1)`,
+        body: `జ్ఞానులు వెళ్లిన తర్వాత ప్రభువు దూత కలలో యోసేపుకు ప్రత్యక్షమై హేరోదు ముప్పును తెలిపాడు. యోసేపు ఆలస్యం చేయక రాత్రివేళే లేచి శిశువును, ఆయన తల్లిని తీసుకుని ఐగుప్తుకు వెళ్లి, హేరోదు మరణించే వరకు అక్కడే ఉన్నాడు.`,
+        quote: `“నా కుమారుని ఐగుప్తుదేశములోనుండి పిలిచితిని” (హోషేయా 11:1)`,
+        note: `ఇశ్రాయేలు ఐగుప్తులోకి వెళ్లి బయటకు వచ్చినట్లే, యేసు ఇశ్రాయేలు చరిత్రను తనలో తిరిగి అనుభవించి పరిపూర్ణం చేసే నిజమైన కుమారుడు.`,
+        caption: `బేత్లెహేము నుండి రాత్రివేళే ఐగుప్తుకు సురక్షిత పలాయనం — యోసేపు తక్షణ విధేయత.`,
+        ring: `ring-egypt`
+      },
+      {
+        verse: `మత్తయి 2:16–18`,
+        tag: `విషాదం మధ్య నిరీక్షణ`,
+        title: `బేత్లెహేము శిశువుల హత్య & రామా రోదన`,
+        body: `జ్ఞానులు తిరిగి రాలేదని తెలుసుకున్న హేరోదు కోపంతో బేత్లెహేము మరియు పరిసరాల్లో రెండేళ్లు మరియు అంతకంటే తక్కువ వయస్సున్న మగ శిశువులను చంపించాడు. చిన్న పట్టణం కనుక ఆ సంఖ్య పెద్దదిగా ఉండకపోవచ్చు.`,
+        quote: `“రామాలో అంగలార్పును మహా రోదనధ్వనియు వినబడుచున్నవి; రాహేలు తన పిల్లలను గూర్చి యేడ్చుచున్నది” (యిర్మీయా 31:15)`,
+        note: `ఫరో నుండి మోషే తప్పించుకున్నట్లే యేసు తప్పించుకున్నారు. యిర్మీయా 31లో దుఃఖంతో పాటు తిరిగి రావడం, కొత్త నిబంధన అనే ఆశా ఉంది (31:17, 31–34).`,
+        caption: `బేత్లెహేములో హేరోదు క్రూరత్వం — కానీ దేవుని రక్షణ ప్రణాళిక ఐగుప్తులో సురక్షితంగా ఉంది.`,
+        ring: `ring-bethlehem`
+      },
+      {
+        verse: `మత్తయి 2:19–23`,
+        tag: `అంచెలంచెల నడిపింపు`,
+        title: `తిరిగి రాక & నజరేతులో నివాసం`,
+        body: `హేరోదు మరణం తర్వాత కలలో ఆజ్ఞ పొంది యోసేపు ఇశ్రాయేలు దేశానికి తిరిగి వచ్చాడు (నిర్గమ 4:19లో మోషే తిరిగి రాకతో పోలిక). అయితే యూదయను క్రూరుడైన అర్కెలాయు పాలిస్తున్నాడని విని, మరో స్వప్న హెచ్చరికతో గలిలయలోని చిన్న పట్టణమైన నజరేతులో స్థిరపడ్డాడు.`,
+        quote: `“ప్రవక్తలు చెప్పినమాట నెరవేరునట్లు ఆయన నజరేయుడని పిలువబడును”`,
+        note: `తృణీకరించబడిన సేవకుడు (యెషయా 53:3) మరియు “నెత్సెర్” (కొమ్మ/చిగురు — యెషయా 11:1) భావాలతో యేసు లోకపు గౌరవం ద్వారా కాదు, సేవకుడిగా గొప్పతనాన్ని చూపిస్తారు.`,
+        caption: `ఐగుప్తు నుండి యూదయను తప్పించుకుని గలిలయలోని నజరేతులో స్థిరనివాసం.`,
+        ring: `ring-nazareth`
+      }
+    ];
+
+    // ═══ DATA: Gifts ═══
+    const GIFTS = {
+      gold: {
+        title: `బంగారం — రాజత్వానికి సూచన`,
+        body: `రాజులకు అర్పించడానికి తగిన అత్యంత విలువైన బహుమతి. క్రైస్తవ సంప్రదాయంలో బంగారం యేసు యొక్క రాజత్వానికి సూచనగా అర్థం చేసుకున్నారు.`,
+        note: `గమనిక: మత్తయి స్వయంగా ఈ మూడు బహుమతులకు ప్రతీకాత్మక అర్థాలను ఇవ్వలేదు; కాబట్టి వీటి ప్రధాన ఉద్దేశం అన్యజనులు యేసును రాజుగా గుర్తించి ఇచ్చిన విలువైన రాజోచిత బహుమతులు అని చెప్పడం సురక్షితం.`
+      },
+      frankincense: {
+        title: `సాంబ్రాణి — దైవత్వానికి సూచన`,
+        body: `ఆరాధనలో, దేవాలయ సేవలో ఉపయోగించే శ్రేష్ఠమైన పరిమళ ద్రవ్యం. క్రైస్తవ సంప్రదాయంలో సాంబ్రాణి యేసు యొక్క దైవత్వానికి సూచనగా భావించబడింది.`,
+        note: `మత్తయి వృత్తాంతంలో దీని ప్రధాన అర్థం: దూర దేశాల నుండి వచ్చిన జ్ఞానులు శిశువైన యేసు ముందు సాగిలపడి అర్పించిన రాజోచిత గౌరవం.`
+      },
+      myrrh: {
+        title: `బోళం — బాధలు మరియు మరణానికి సూచన`,
+        body: `ఖరీదైన సుగంధ లేపన ద్రవ్యం. క్రైస్తవ సంప్రదాయంలో బోళం యేసు భవిష్యత్తులో అనుభవించే బాధలు మరియు మరణానికి సూచనగా అర్థం చేసుకున్నారు.`,
+        note: `బంగారం, సాంబ్రాణి, బోళం — ఈ మూడూ రాజులకు తగిన విలువైన కానుకలు; వీటి ద్వారా అన్యజనులు క్రీస్తును రాజుగా అంగీకరించారని మత్తయి చూపుతున్నారు.`
+      }
+    };
+
+    // ═══ DATA: Prophecies ═══
+    const PROPHECIES = [
+      {
+        badge: `దావీదు వంశపు మెస్సీయ`,
+        title: `బేత్లెహేము — దావీదు పట్టణపు రాజు (మత్తయి 2:5–6)`,
+        quote: `“ఇశ్రాయేలీయులను ఏలబోవువాడు నీలోనుండి వచ్చును” (మీకా 5:2 & 2 సమూయేలు 5:2 భావ సమన్వయం)`,
+        desc: `యెరూషలేముకు దాదాపు 8 కిలోమీటర్ల దూరంలో ఉన్న చిన్న పట్టణమైన బేత్లెహేము దావీదు జన్మస్థలం. మత్తయి ఇక్కడ మీకా ప్రవచనాన్ని 2 సమూయేలు 5:2తో కలిపి చూపించడం ద్వారా, యేసు దావీదు వంశానికి చెందిన నిజమైన మెస్సీయ అని స్పష్టం చేస్తున్నారు.`,
+        insight: `విశేషం: బేత్లెహేము చిన్న పట్టణమే అయినా, రక్షకుడి జన్మస్థలంగా దేవుని ప్రణాళికలో కేంద్ర బిందువైంది.`
+      },
+      {
+        badge: `ఇశ్రాయేలు చరిత్ర పరిపూర్ణత`,
+        title: `ఐగుప్తు — “నా కుమారుని పిలిచితిని” (మత్తయి 2:15)`,
+        quote: `“నా కుమారుని ఐగుప్తుదేశములోనుండి పిలిచితిని” (హోషేయా 11:1)`,
+        desc: `హోషేయా 11:1 అసలు సందర్భంలో ఇశ్రాయేలు ప్రజలు ఐగుప్తు నుండి బయటకు వచ్చిన సంఘటనను సూచిస్తుంది. కానీ మత్తయి ఈ వాక్యాన్ని యేసుకు అన్వయిస్తున్నారు—ఎందుకంటే యేసు ఇశ్రాయేలు చరిత్రను తనలో తిరిగి అనుభవించి, దాని ఉద్దేశాన్ని పరిపూర్ణం చేసే దేవుని నిజమైన కుమారుడు.`,
+        insight: `సమాంతరం: ఇశ్రాయేలు ఐగుప్తులోకి వెళ్లి బయటకు వచ్చింది; యేసు కూడా ఐగుప్తులోకి వెళ్లి బయటకు వచ్చారు.`
+      },
+      {
+        badge: `విషాదం మధ్య కొత్త నిబంధన ఆశ`,
+        title: `రామాలో రాహేలు అంగలార్పు (మత్తయి 2:17–18)`,
+        quote: `“రామాలో అంగలార్పును మహా రోదనధ్వనియు వినబడుచున్నవి; రాహేలు తన పిల్లలను గూర్చి యేడ్చుచున్నది; ఆమె పిల్లలు లేకపోయినందున ఆమె వారిని గూర్చి ఓదార్పు పొందనొల్లకున్నది” (యిర్మీయా 31:15)`,
+        desc: `ఇశ్రాయేలు తల్లిగా ప్రతీకాత్మకంగా చిత్రించబడిన రాహేలు తన సంతానం చెరలోకి పోయినందుకు విలపించిన దుఃఖాన్ని, మత్తయి బేత్లెహేము తల్లుల దుఃఖంతో అనుసంధానిస్తున్నారు. అయితే యిర్మీయా 31లో దుఃఖం మాత్రమే కాక, ఆశ, తిరిగి రావడం, కొత్త నిబంధన వాగ్దానం కూడా ఉన్నాయి (31:17, 31–34).`,
+        insight: `సత్యం: బేత్లెహేము తల్లుల కన్నీళ్ల మధ్య కూడా హేరోదు దేవుని రక్షణ ప్రణాళికను చంపలేకపోయాడు.`
+      },
+      {
+        badge: `తృణీకరించబడిన సేవకుడు & చిగురు`,
+        title: `నజరేతు — “నజరేయుడని పిలువబడును” (మత్తయి 2:23)`,
+        quote: `“ప్రవక్తలు చెప్పినమాట నెరవేరునట్లు ఆయన నజరేయుడని పిలువబడును”`,
+        desc: `ఈ ఖచ్చితమైన వాక్యం పాత నిబంధనలో ఏ ఒక్క ప్రవక్త గ్రంథంలోనూ కనిపించదు. అందువల్ల మత్తయి మెస్సీయ తిరస్కరించబడతాడు, తృణీకరించబడతాడు అనే ప్రవక్తల భావాన్ని (ఉదా: యెషయా 53:3) సూచిస్తున్నారు; లేదా “నజరేయుడు”ను హీబ్రూ “నెత్సెర్” (Netzer — కొమ్మ/చిగురు, యెషయా 11:1; యిర్మీయా 23:5)తో అనుసంధానిస్తున్నారని అర్థం చేసుకోవచ్చు.`,
+        insight: `సారాంశం: యేసు రాజు అయినప్పటికీ, ఆయన గొప్పతనం లోకపు గౌరవం ద్వారా కాదు; తృణీకరణను భరించే సేవకుడిగా వ్యక్తమవుతుంది.`
+      }
+    ];
+
+    // ═══ DATA: Comprehension Quiz ═══
+    const QUIZ = [
+      {
+        q: `ప్రధాన యాజకులు, శాస్త్రులు మెస్సీయ ఎక్కడ పుడతాడో సరిగ్గా చెప్పగలిగినా, బేత్లెహేముకు ఎందుకు వెళ్లలేదు అన్నది ఏ ముఖ్య పాఠాన్ని చూపుతుంది?`,
+        opts: [
+          `బేత్లెహేము చాలా దూరంలో ఉన్నందున ప్రయాణం సాధ్యం కాలేదు`,
+          `బైబిల్ జ్ఞానం కలిగి ఉండటం మాత్రమే సరిపోదు; తెలిసిన సత్యానికి చర్యతో స్పందించాలి`,
+          `హేరోదు వారిని బేత్లెహేముకు వెళ్లవద్దని కఠినంగా ఆజ్ఞాపించాడు`
+        ],
+        correct: 1,
+        exp: `సరిగ్గా చెప్పారు! యెరూషలేము నుండి బేత్లెహేము కేవలం ~8 కి.మీ. దూరంలోనే ఉన్నా, శాస్త్రుల జ్ఞానం చర్యగా మారలేదు; కానీ తూర్పు జ్ఞానులు తమకు ఉన్న కొద్దిపాటి వెలుగును అనుసరించి ప్రయాణించారు.`
+      },
+      {
+        q: `మత్తయి 2:15లో హోషేయా 11:1 (“నా కుమారుని ఐగుప్తుదేశములోనుండి పిలిచితిని”) యేసుకు ఎందుకు అన్వయించబడింది?`,
+        opts: [
+          `యేసు ఇశ్రాయేలు చరిత్రను తనలో తిరిగి అనుభవించి, దాని ఉద్దేశాన్ని పరిపూర్ణం చేసే దేవుని నిజమైన కుమారుడు కనుక`,
+          `యేసు ఐగుప్తులోనే జన్మించి పెరిగారని నిరూపించడానికి`,
+          `యోసేపు ఐగుప్తు పౌరుడు కావడం వల్ల`
+        ],
+        correct: 0,
+        exp: `సరైన సమాధానం! ఇశ్రాయేలు ఐగుప్తులోకి వెళ్లి బయటకు వచ్చినట్లే, యేసు కూడా ఐగుప్తులోకి వెళ్లి తిరిగి వచ్చి ఇశ్రాయేలు కథను తనలో పరిపూర్ణతకు చేర్చారు.`
+      },
+      {
+        q: `“ఆయన నజరేయుడని పిలువబడును” (మత్తయి 2:23) అనే మాట గురించి వ్యాఖ్యానంలో ఇచ్చిన ముఖ్య వివరణ ఏమిటి?`,
+        opts: [
+          `నజరేతు ఆ కాలంలో అత్యంత పెద్ద, సంపన్నమైన రాజధాని పట్టణం`,
+          `ఖచ్చితంగా ఒక ప్రవక్త గ్రంథంలో లేకపోయినా, మెస్సీయ తృణీకరించబడతాడు (యెషయా 53:3) లేదా హీబ్రూ “నెత్సెర్” (కొమ్మ/చిగురు) అనే భావాన్ని సూచిస్తుంది`,
+          `నజరేతు అనే పేరు హేరోదు కుమారుడు అర్కెలాయు పెట్టాడు`
+        ],
+        correct: 1,
+        exp: `బాగుంది! నజరేతు చిన్న ప్రాముఖ్యత లేని పట్టణం; ఇది తృణీకరించబడే సేవకునిగా యేసు గొప్పతనాన్ని, అలాగే “నెత్సెర్” (చిగురు) ప్రవచన భావాన్ని ప్రతిబింబిస్తుంది.`
+      },
+      {
+        q: `యోసేపునకు కలిగిన నాలుగు స్వప్నాల నుండి దేవుని మార్గదర్శకత్వం గురించి మనం నేర్చుకునే ముఖ్య సత్యం ఏమిటి?`,
+        opts: [
+          `దేవుడు ఎప్పుడూ ముందుగానే పూర్తి భవిష్యత్తు మ్యాప్ ఇస్తారు`,
+          `దేవుడు కొన్నిసార్లు తర్వాతి అడుగు మాత్రమే చూపుతారు; ఆ అడుగుకు విధేయత చూపినప్పుడు ఆయన ఉద్దేశం నెరవేరుతుంది`,
+          `మార్గదర్శకత్వం కోసం యెరూషలేము అధికారులను సంప్రదించాలి`
+        ],
+        correct: 1,
+        exp: `ఖచ్చితంగా! ఐగుప్తుకు వెళ్లడం, తిరిగి రావడం, అర్కెలాయు భయం వల్ల గలిలయకు వెళ్లడం — ప్రతిసారీ దేవుడు తర్వాతి అడుగును మాత్రమే చూపారు; యోసేపు తక్షణ విధేయత చూపాడు.`
+      }
+    ];
+
+    // ═══ SCROLLYTELLING ENGINE (verbatim core + map visual mutation) ═══
+    const stepsEl = document.getElementById('steps');
+    if (stepsEl) {
+      STEPS.forEach((s, i) => {
+        stepsEl.insertAdjacentHTML('beforeend',
+          `<div class="step" data-step="${i}">` +
+          `<div class="step-card">` +
+          `<div class="step-meta"><span class="step-verse">దశ ${i + 1} / ${STEPS.length} · ${s.verse}</span>` +
+          `<span class="badge-emerald">${s.tag}</span></div>` +
+          `<h3>${s.title}</h3>` +
+          `<p>${s.body}</p>` +
+          `<blockquote class="step-quote">${s.quote}</blockquote>` +
+          `<div class="step-note">${s.note}</div>` +
+          `</div></div>`
+        );
+      });
+    }
+
+    function buildGraphic() {
+      // Persistent SVG map is already structured in DOM; no placeholder rebuild needed.
+    }
+
+    function renderGraphic(i) {
+      const s = STEPS[i];
+      if (!s) return;
+
+      const titleEl = document.getElementById('mapHudTitle');
+      const verseEl = document.getElementById('mapHudVerse');
+      const tagEl = document.getElementById('mapHudTag');
+      const capEl = document.getElementById('mapCaptionText');
+      if (titleEl) titleEl.textContent = `దశ ${i + 1}: ${s.title}`;
+      if (verseEl) verseEl.textContent = s.verse;
+      if (tagEl) tagEl.textContent = s.tag;
+      if (capEl) capEl.textContent = s.caption;
+
+      // Update route segments progress
+      const segIds = [`seg-0`, `seg-1`, `seg-2`, `seg-3`, `seg-4-threat`, `seg-5`];
+      segIds.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === `seg-4-threat`) {
+          el.setAttribute(`opacity`, i === 4 ? `0.28` : `0`);
+          return;
+        }
+        el.classList.remove(`is-done`, `is-current`);
+        if (idx < i) el.classList.add(`is-done`);
+        if (idx === i) el.classList.add(`is-current`);
+      });
+
+      // Highlight active city ring
+      const rings = [`ring-east`, `ring-jerusalem`, `ring-bethlehem`, `ring-egypt`, `ring-nazareth`];
+      rings.forEach((rId) => {
+        const r = document.getElementById(rId);
+        if (!r) return;
+        if (rId === s.ring) {
+          r.setAttribute(`r`, `22`);
+          r.setAttribute(`opacity`, `0.38`);
+        } else {
+          r.setAttribute(`r`, `13`);
+          r.setAttribute(`opacity`, `0.15`);
+        }
+      });
+
+      // Star visibility strongest in steps 0..2
+      const star = document.getElementById('mapStar');
+      if (star) {
+        if (i === 0) star.setAttribute(`transform`, `translate(520, 112) scale(1.1)`);
+        else if (i === 1) star.setAttribute(`transform`, `translate(360, 128) scale(0.95)`);
+        else if (i === 2) star.setAttribute(`transform`, `translate(296, 206) scale(1.15)`);
+        else star.setAttribute(`transform`, `translate(520, 112) scale(0.75)`);
+        star.setAttribute(`opacity`, i <= 2 ? `1` : `0.35`);
+      }
+
+      // Update step dot buttons
+      const dots = document.querySelectorAll('.map-dot-btn');
+      dots.forEach((btn, idx) => {
+        btn.classList.toggle('is-active', idx === i);
+      });
+    }
+
+    buildGraphic();
+    renderGraphic(0);
+
+    const nodes = document.querySelectorAll('.scrolly .step');
+    function activate(i) {
+      nodes.forEach((n) => n.classList.remove('is-active'));
+      if (nodes[i]) nodes[i].classList.add('is-active');
+      renderGraphic(i);
+    }
+    if (nodes[0]) nodes[0].classList.add('is-active');
+
+    if (window.scrollama) {
+      const sc = scrollama();
+      sc.setup({ step: '.scrolly .step', offset: 0.55 }).onStepEnter(({ index }) => activate(index));
+      window.addEventListener('resize', sc.resize);
+    } else {
+      const io = new IntersectionObserver(
+        (es) => es.forEach((e) => { if (e.isIntersecting) activate(+e.target.dataset.step); }),
+        { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+      );
+      nodes.forEach((n) => io.observe(n));
+    }
+
+    // Direct jump from map controls / SVG nodes
+    function jumpToStep(i) {
+      activate(i);
+      if (nodes[i]) {
+        nodes[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // ═══ SECTION 2: Contrast Filter & Gifts ═══
+    function filterResponse(role, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
+      if (btnEl) btnEl.classList.add('is-active');
+
+      document.querySelectorAll('.contrast-card').forEach((card) => {
+        const cardRole = card.getAttribute('data-role');
+        card.classList.remove('is-dimmed', 'is-highlighted');
+        if (role === 'all') return;
+        if (cardRole === role) card.classList.add('is-highlighted');
+        else card.classList.add('is-dimmed');
+      });
+    }
+
+    function selectGift(key, btnEl) {
+      const g = GIFTS[key];
+      if (!g) return;
+      document.querySelectorAll('.gift-btn').forEach((b) => b.classList.remove('is-selected'));
+      if (btnEl) btnEl.classList.add('is-selected');
+
+      const t = document.getElementById('giftDetailTitle');
+      const b = document.getElementById('giftDetailBody');
+      const n = document.getElementById('giftDetailNote');
+      if (t) t.textContent = g.title;
+      if (b) b.textContent = g.body;
+      if (n) n.textContent = g.note;
+    }
+
+    // ═══ SECTION 3: Prophecies Selector ═══
+    function selectProphecy(idx, btnEl) {
+      const p = PROPHECIES[idx];
+      if (!p) return;
+      document.querySelectorAll('.prophecy-tab').forEach((tab) => {
+        tab.classList.remove('is-active');
+        tab.setAttribute('aria-selected', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('is-active');
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+
+      const badge = document.getElementById('prophecyBadge');
+      const title = document.getElementById('prophecyTitle');
+      const quote = document.getElementById('prophecyQuote');
+      const desc = document.getElementById('prophecyDesc');
+      const insight = document.getElementById('prophecyInsight');
+      if (badge) badge.textContent = p.badge;
+      if (title) title.textContent = p.title;
+      if (quote) quote.textContent = p.quote;
+      if (desc) desc.textContent = p.desc;
+      if (insight) insight.textContent = p.insight;
+    }
+
+    // ═══ SECTION 5: Interactive Comprehension Check ═══
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuiz() {
+      const item = QUIZ[quizIndex];
+      if (!item) return;
+
+      const counterEl = document.getElementById('quizCounter');
+      const qEl = document.getElementById('quizQuestion');
+      const optsEl = document.getElementById('quizOptions');
+      const fbEl = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('quizNextBtn');
+
+      if (counterEl) counterEl.textContent = `ప్రశ్న ${quizIndex + 1} / ${QUIZ.length} · స్కోరు: ${quizScore}`;
+      if (qEl) qEl.textContent = item.q;
+      if (fbEl) {
+        fbEl.hidden = true;
+        fbEl.textContent = ``;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = quizIndex === QUIZ.length - 1 ? `ఫలితం చూడండి` : `తరువాతి ప్రశ్న`;
+      }
+      quizAnswered = false;
+
+      if (optsEl) {
+        optsEl.innerHTML = ``;
+        item.opts.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = `button`;
+          btn.className = `quiz-opt-btn`;
+          btn.textContent = optText;
+          btn.onclick = function () { answerQuiz(idx); };
+          optsEl.appendChild(btn);
+        });
+      }
+    }
+
+    function answerQuiz(chosenIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const item = QUIZ[quizIndex];
+      if (!item) return;
+      const isRight = chosenIdx === item.correct;
+      if (isRight) quizScore += 1;
+
+      const btns = document.querySelectorAll('.quiz-opt-btn');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.correct) btn.classList.add('is-correct');
+        else if (idx === chosenIdx) btn.classList.add('is-wrong');
+      });
+
+      const counterEl = document.getElementById('quizCounter');
+      if (counterEl) counterEl.textContent = `ప్రశ్న ${quizIndex + 1} / ${QUIZ.length} · స్కోరు: ${quizScore}`;
+
+      const fbEl = document.getElementById('quizFeedback');
+      if (fbEl) {
+        fbEl.hidden = false;
+        fbEl.innerHTML = `<strong>${isRight ? `సరైన సమాధానం!` : `మళ్లీ ఆలోచించండి:`}</strong><span>${item.exp}</span>`;
+      }
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function nextQuestion() {
+      if (quizIndex < QUIZ.length - 1) {
+        quizIndex += 1;
+        renderQuiz();
+      } else {
+        const qEl = document.getElementById('quizQuestion');
+        const optsEl = document.getElementById('quizOptions');
+        const fbEl = document.getElementById('quizFeedback');
+        const nextBtn = document.getElementById('quizNextBtn');
+        if (qEl) qEl.textContent = `అవగాహన పరీక్ష పూర్తయింది! మీ స్కోరు: ${quizScore} / ${QUIZ.length}`;
+        if (optsEl) optsEl.innerHTML = ``;
+        if (fbEl) {
+          fbEl.hidden = false;
+          fbEl.innerHTML = `<strong>ముఖ్య సందేశం:</strong><span>మత్తయి 2వ అధ్యాయంలోని ప్రవచన నెరవేర్పులు, దేవుని సార్వభౌమ రక్షణ మరియు విధేయతను మీరు సమీక్షించారు. క్రింది ఆత్మపరిశీలన ప్రశ్నలపై ధ్యానించండి.</span>`;
+        }
+        if (nextBtn) nextBtn.disabled = true;
+      }
+    }
+
+    function resetQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuiz();
+    }
+
+    // Reflection character status feedback
+    function updateReflectionStatus(statusId, val) {
+      const el = document.getElementById(statusId);
+      if (!el) return;
+      const trimmed = val.trim();
+      if (!trimmed) {
+        el.textContent = ``;
+      } else {
+        el.textContent = `మీ ఆలోచన నమోదైంది (${trimmed.length} అక్షరాలు).`;
+      }
+    }
+
+    // One-time reveal for in-flow cards
+    const revealEls = document.querySelectorAll('.reveal-item');
+    if ('IntersectionObserver' in window) {
+      const revealIO = new IntersectionObserver((entries, obs) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-visible');
+          obs.unobserve(e.target);
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach((el) => revealIO.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Initialize quiz on load
+    renderQuiz();
+  </script>
+</body>
+</html>
